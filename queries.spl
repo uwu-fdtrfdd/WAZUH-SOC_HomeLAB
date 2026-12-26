@@ -1,0 +1,37 @@
+# ==============================================================================
+# Wazuh Home Lab (SOC Tier 1) — Splunk SPL Queries
+# Index: wazuh_alerts (Splunk 9.4.1 Enterprise)
+# Monitored Agent: Splunk-server12233
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Normalized Alert Table View (Recent Activity / Triage)
+# Screenshots:
+#   - screenshots/Screenshot 2026-12-26 at 18-18-22 Search Splunk 9.4.1.png (page 1/5)
+#   - screenshots/Screenshot 2026-12-26 at 18-18-34 Search Splunk 9.4.1.png (page 5/5)
+# Window: Last 24 hours (12/25/26 6:00 PM - 12/26/26 6:17:30 PM)
+# Result: 81 events (note: duplicate timestamps/rows observed in table output)
+# ------------------------------------------------------------------------------
+index=wazuh_alerts | spath | eval level=coalesce('rule.level', rule.level), desc=coalesce('rule.description', rule.description), agent=coalesce('agent.name', agent.name) | table _time, level, desc, agent | sort - _time
+
+# ------------------------------------------------------------------------------
+# 2. Authentication & Brute-Force Keyword Check
+# Screenshot:
+#   - screenshots/Screenshot 2026-12-26 at 18-21-09 Search Splunk 9.4.1.png
+# Window: Last 24 hours (12/25/26 6:00 PM - 12/26/26 6:20:59 PM)
+# Result: 4 events (Apparmor DENIED: 2, PAM: Login session opened.: 2)
+# ------------------------------------------------------------------------------
+index=wazuh_alerts ("authentication" OR "failed" OR "brute" OR "sshd" OR "invalid user")
+| stats count by rule.description agent.name
+| sort - count
+
+# ------------------------------------------------------------------------------
+# 3. All-Time Alert Breakdown by Severity Level & Rule Description
+# Screenshot:
+#   - screenshots/Screenshot 2026-12-26 at 18-23-34 Search Splunk 9.4.1.png
+# Window: All time (before 12/26/26 6:23:12 PM)
+# Result: 186 events across 17 rule types
+# ------------------------------------------------------------------------------
+index=wazuh_alerts
+| stats count by rule.level rule.description
+| sort - count

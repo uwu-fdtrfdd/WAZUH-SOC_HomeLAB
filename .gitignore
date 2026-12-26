@@ -1,0 +1,64 @@
+# VM disk images and snapshots
+*.vmdk
+*.vmem
+*.vmsd
+*.vmx
+*.vmxf
+*.vdi
+*.vbox
+*.vbox-prev
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.qcow2
+*.iso
+
+# Packet captures
+*.pcap
+*.pcapng
+*.cap
+
+# Install archives and compressed bundles
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tar.xz
+*.zip
+*.7z
+*.rar
+*.gz
+wazuh-install-files.tar
+wazuh-install.sh
+
+# Local logs, exports, and secrets
+*.log
+*.env
+.env.*
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# Unsanitized screenshot backups
+*.original.png
+Screenshot 2026-12-27 at 02-07-17 Discover - Wazuh.png
+
+# OS and IDE junk
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.old
